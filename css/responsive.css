@@ -1,0 +1,439 @@
+/* Responsive Design for Snake Game */
+
+/* Mobile First Approach - Base styles for mobile devices */
+
+/* Small devices (phones, 576px and down) */
+@media (max-width: 576px) {
+    #game-container {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    #score-container {
+        gap: 15px;
+        font-size: 0.9rem;
+    }
+
+    #score, #high-score {
+        padding: 8px 15px;
+        font-size: 1rem;
+    }
+
+    #game-area {
+        padding: 15px;
+    }
+
+    #game-canvas {
+        width: 100%;
+        max-width: 350px;
+        height: 350px;
+    }
+
+    #game-controls {
+        gap: 10px;
+    }
+
+    #game-controls button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        min-width: 100px;
+    }
+
+    #game-instructions {
+        padding: 15px;
+        max-width: 100%;
+    }
+
+    #game-instructions h3 {
+        font-size: 1.1rem;
+    }
+
+    #game-instructions li {
+        font-size: 0.9rem;
+    }
+
+    /* Show touch controls on mobile */
+    .touch-controls {
+        display: flex;
+    }
+
+    /* Adjust game over overlay for mobile */
+    #game-over-content {
+        padding: 20px;
+        margin: 10px;
+    }
+
+    #game-over-content h2 {
+        font-size: 1.5rem;
+    }
+
+    #final-score {
+        font-size: 1.2rem;
+    }
+
+    /* Adjust footer for mobile */
+    footer {
+        font-size: 0.8rem;
+        margin-top: 15px;
+    }
+}
+
+/* Medium devices (tablets, 768px and down) */
+@media (max-width: 768px) {
+    #game-container {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 2.2rem;
+    }
+
+    #game-canvas {
+        width: 100%;
+        max-width: 400px;
+        height: 400px;
+    }
+
+    #game-controls {
+        gap: 12px;
+    }
+
+    #game-controls button {
+        padding: 11px 22px;
+        min-width: 110px;
+    }
+
+    /* Touch controls for tablets */
+    .touch-controls {
+        display: flex;
+    }
+
+    .touch-control-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+    #game-container {
+        max-width: 1400px;
+    }
+
+    header h1 {
+        font-size: 3rem;
+    }
+
+    #game-canvas {
+        width: 500px;
+        height: 500px;
+    }
+
+    #game-controls button {
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        min-width: 140px;
+    }
+
+    #game-instructions {
+        max-width: 600px;
+        padding: 25px;
+    }
+
+    /* Hide touch controls on desktop */
+    .touch-controls {
+        display: none;
+    }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+    #game-container {
+        max-width: 1600px;
+    }
+
+    #game-canvas {
+        width: 600px;
+        height: 600px;
+    }
+
+    header h1 {
+        font-size: 3.5rem;
+    }
+
+    #game-controls button {
+        padding: 18px 36px;
+        font-size: 1.2rem;
+        min-width: 160px;
+    }
+}
+
+/* Landscape orientation adjustments */
+@media (max-width: 768px) and (orientation: landscape) {
+    #game-container {
+        padding: 10px;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    header {
+        flex-shrink: 0;
+        min-width: 200px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+    }
+
+    #score-container {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+
+    main {
+        flex-shrink: 0;
+    }
+
+    #game-canvas {
+        width: 300px;
+        height: 300px;
+    }
+
+    #game-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #game-instructions {
+        max-width: 300px;
+        padding: 10px;
+    }
+
+    #game-instructions h3 {
+        font-size: 1rem;
+    }
+
+    #game-instructions li {
+        font-size: 0.8rem;
+    }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    #game-canvas {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+/* Print styles */
+@media print {
+    body {
+        background: white;
+    }
+
+    #game-container {
+        max-width: none;
+        padding: 0;
+    }
+
+    header h1 {
+        color: black;
+        text-shadow: none;
+    }
+
+    #game-canvas {
+        border: 2px solid black;
+        background: white;
+    }
+
+    #game-controls,
+    #game-instructions,
+    footer {
+        display: none;
+    }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    #game-container {
+        transition: none;
+    }
+
+    #game-controls button {
+        transition: none;
+    }
+
+    #game-over-content button {
+        transition: none;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        color: #e0e0e0;
+    }
+
+    #score, #high-score {
+        background: rgba(30, 30, 30, 0.9);
+        color: #e0e0e0;
+    }
+
+    #game-area {
+        background: #1a1a1a;
+    }
+
+    #game-instructions {
+        background: rgba(30, 30, 30, 0.95);
+        color: #e0e0e0;
+    }
+
+    #game-instructions h3 {
+        color: #e0e0e0;
+    }
+
+    #game-over-content {
+        background: rgba(30, 30, 30, 0.95);
+        color: #e0e0e0;
+    }
+
+    #game-over-content h2 {
+        color: #f44336;
+    }
+
+    #final-score {
+        color: #e0e0e0;
+    }
+
+    #pause-content {
+        background: rgba(30, 30, 30, 0.95);
+        color: #e0e0e0;
+    }
+
+    #pause-content h3 {
+        color: #FF9800;
+    }
+
+    .touch-control-btn {
+        background: rgba(30, 30, 30, 0.9);
+        border-color: #4CAF50;
+        color: #4CAF50;
+    }
+
+    .touch-control-btn:hover {
+        background: #4CAF50;
+        color: white;
+    }
+
+    .game-state-indicator {
+        background: rgba(30, 30, 30, 0.9);
+        color: #e0e0e0;
+    }
+}
+
+/* Very small screens (320px and down) */
+@media (max-width: 320px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    #game-canvas {
+        width: 280px;
+        height: 280px;
+    }
+
+    #game-controls button {
+        padding: 8px 16px;
+        font-size: 0.8rem;
+        min-width: 80px;
+    }
+
+    #score, #high-score {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+    }
+
+    #game-instructions {
+        padding: 12px;
+    }
+
+    #game-instructions h3 {
+        font-size: 1rem;
+    }
+
+    #game-instructions li {
+        font-size: 0.8rem;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    #game-controls button {
+        min-height: 44px; /* Minimum touch target size */
+        min-width: 44px;
+    }
+
+    .touch-control-btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* Larger touch targets for mobile */
+    #game-instructions li {
+        padding: 12px 0 12px 30px;
+    }
+
+    #game-instructions li::before {
+        font-size: 1.2rem;
+    }
+}
+
+/* Very large screens (4K and above) */
+@media (min-width: 2000px) {
+    #game-container {
+        max-width: 2000px;
+    }
+
+    #game-canvas {
+        width: 800px;
+        height: 800px;
+    }
+
+    header h1 {
+        font-size: 4rem;
+    }
+
+    #game-controls button {
+        padding: 24px 48px;
+        font-size: 1.5rem;
+        min-width: 200px;
+    }
+
+    #game-instructions {
+        max-width: 800px;
+        padding: 40px;
+    }
+
+    #game-instructions h3 {
+        font-size: 2rem;
+    }
+
+    #game-instructions li {
+        font-size: 1.3rem;
+        padding: 15px 0 15px 40px;
+    }
+
+    #game-instructions li::before {
+        font-size: 1.5rem;
+    }
+}

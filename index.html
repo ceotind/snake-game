@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Classic Snake game built with HTML5 Canvas and JavaScript">
+    <meta name="keywords" content="snake game, html5, canvas, javascript">
+    <meta name="author" content="Snake Game">
+
+    <title>Snake Game</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/enhanced.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <h1>Snake Game</h1>
+            <div id="score-container">
+                <span id="score">Score: 0</span>
+                <span id="high-score">High Score: 0</span>
+                <span id="difficulty">Level: 1</span>
+                <span id="speed">Speed: Normal</span>
+            </div>
+        </header>
+
+        <main>
+            <div id="game-area">
+                <canvas id="game-canvas" width="400" height="400">
+                    Your browser does not support HTML5 Canvas. Please update your browser to play this game.
+                </canvas>
+            </div>
+
+            <div id="game-controls">
+                 <button id="start-btn">Start Game</button>
+                 <button id="pause-btn" disabled>Pause</button>
+                 <button id="reset-btn">Reset</button>
+                 <button id="skin-btn">Change Skin</button>
+                 <button id="settings-btn">Settings</button>
+                 <button id="stats-btn">Statistics</button>
+             </div>
+
+            <div id="game-instructions">
+                 <h3>How to Play:</h3>
+                 <ul>
+                     <li>Use arrow keys or WASD to control the snake</li>
+                     <li>Eat the food to grow and increase your score</li>
+                     <li>Avoid hitting the walls or yourself</li>
+                     <li>Game ends when you hit an obstacle</li>
+                 </ul>
+             </div>
+
+             <div id="game-stats" class="hidden">
+                 <h3>Game Statistics</h3>
+                 <div class="stats-grid">
+                     <div class="stat-item">
+                         <span class="stat-label">Games Played:</span>
+                         <span class="stat-value" id="games-played">0</span>
+                     </div>
+                     <div class="stat-item">
+                         <span class="stat-label">High Score:</span>
+                         <span class="stat-value" id="stats-high-score">0</span>
+                     </div>
+                     <div class="stat-item">
+                         <span class="stat-label">Average Score:</span>
+                         <span class="stat-value" id="average-score">0</span>
+                     </div>
+                     <div class="stat-item">
+                         <span class="stat-label">Total Score:</span>
+                         <span class="stat-value" id="total-score">0</span>
+                     </div>
+                     <div class="stat-item">
+                         <span class="stat-label">Play Time:</span>
+                         <span class="stat-value" id="total-playtime">0m</span>
+                     </div>
+                     <div class="stat-item">
+                         <span class="stat-label">Longest Snake:</span>
+                         <span class="stat-value" id="longest-snake">0</span>
+                     </div>
+                 </div>
+                 <button id="close-stats">Close</button>
+             </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Snake Game. Built with HTML5 Canvas and JavaScript.</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script type="module" src="js/game.js"></script>
+    <script type="module" src="js/snake.js"></script>
+    <script type="module" src="js/food.js"></script>
+    <script type="module" src="js/audio.js"></script>
+    <script type="module" src="js/storage.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/particles.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
